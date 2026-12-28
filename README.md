@@ -66,3 +66,7 @@ real platform.
 
 API versions, scopes and approval rules change often. Treat every version number here as an example
 and check the platform's current documentation.
+
+## License
+
+[MIT](LICENSE)
