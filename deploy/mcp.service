@@ -1,0 +1,19 @@
+# /etc/systemd/system/my-mcp.service
+[Unit]
+Description=My ad platform MCP
+After=network-online.target
+
+[Service]
+User=mymcp
+WorkingDirectory=/opt/my-mcp
+ExecStart=/opt/my-mcp/.venv/bin/python server.py
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+# Login state is kept here (created by systemd, writable by the service only)
+StateDirectory=my-mcp
+Environment=HOME=/var/lib/my-mcp
+
+[Install]
+WantedBy=multi-user.target
